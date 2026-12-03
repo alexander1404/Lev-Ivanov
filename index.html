@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Лев Иванов и его работа над балетами «Щелкунчик» и «Лебединое озеро»</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Yeseva+One&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Общие театральные переменные (по умолчанию — Отделение I: «Щелкунчик») */
+      --hall-bg: #1c0b0d;
+      --hall-curtain: #3b0f14;
+      --hall-glow: rgba(212, 168, 79, 0.22);
+      --proscenium-gold: #cfa349;
+      --proscenium-dark: #5e3f12;
+      --backdrop-paper: #f7eedb;
+      --backdrop-shade: #ead7b7;
+      --ink-main: #211510;
+      --ink-soft: #4a3529;
+      --accent-primary: #8a1c22;
+      --accent-secondary: #1e4633;
+      --footlight-color: rgba(255, 204, 102, 0.42);
+    }
+
+    /* Тема Отделения II: «Лебединое озеро» (Лунная ночь, серебро и туманное озеро) */
+    body.theme-swan {
+      --hall-bg: #09111c;
+      --hall-curtain: #112238;
+      --hall-glow: rgba(164, 202, 235, 0.22);
+      --proscenium-gold: #9ab8d4;
+      --proscenium-dark: #2c4359;
+      --backdrop-paper: #eef4fa;
+      --backdrop-shade: #dce7f2;
+      --ink-main: #121c29;
+      --ink-soft: #2e4057;
+      --accent-primary: #1f4770;
+      --accent-secondary: #486b8a;
+      --footlight-color: rgba(186, 222, 255, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--hall-bg);
+      background-image:
+        radial-gradient(ellipse at 50% 0%, var(--hall-glow) 0%, transparent 62%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.28) 0px,
+          rgba(0, 0, 0, 0.28) 3px,
+          var(--hall-curtain) 3px,
+          var(--hall-curtain) 18px
+        );
+      color: var(--ink-main);
+      font-family: 'Lora', Georgia, serif;
+      line-height: 1.74;
+      min-height: 100vh;
+      padding: 16px 14px 64px;
+      transition: background-color 0.6s ease;
+    }
+
+    /* Верхняя панель управления театральным показом */
+    .theatre-toolbar {
+      max-width: 1160px;
+      margin: 0 auto 18px;
+      background: linear-gradient(180deg, rgba(24, 15, 14, 0.96) 0%, rgba(14, 10, 12, 0.96) 100%);
+      border: 1px solid var(--proscenium-gold);
+      border-radius: 4px;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+      position: sticky;
+      top: 10px;
+      z-index: 120;
+    }
+
+    .toolbar-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #f6ebd6;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .toolbar-title .curtain-icon {
+      color: var(--proscenium-gold);
+      font-size: 1.25rem;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stage-control-btn {
+      background: transparent;
+      color: #f6ebd6;
+      border: 1px solid rgba(207, 163, 73, 0.55);
+      padding: 7px 14px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border-radius: 2px;
+    }
+
+    .stage-control-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: #fff;
+    }
+
+    .stage-control-btn.active {
+      background: var(--accent-primary);
+      border-color: var(--proscenium-gold);
+      color: #ffffff;
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Театральный портал (общий контейнер презентации) */
+    .theatre-proscenium {
+      max-width: 1160px;
+      margin: 0 auto;
+      position: relative;
+      border: 4px solid var(--proscenium-gold);
+      box-shadow:
+        0 0 0 6px #140c0a,
+        0 0 0 8px var(--proscenium-dark),
+        0 28px 70px rgba(0, 0, 0, 0.85);
+      background: #170e0c;
+      transition: border-color 0.6s ease;
+    }
+
+    /* Верхний театральный ламбрекен (арка портала 1850–1900 гг.) */
+    .proscenium-valance {
+      background: linear-gradient(180deg, #3b0d12 0%, #24070a 100%);
+      border-bottom: 3px double var(--proscenium-gold);
+      padding: 26px 32px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.6s ease, border-color 0.6s ease;
+    }
+
+    body.theme-swan .proscenium-valance {
+      background: linear-gradient(180deg, #10243d 0%, #091526 100%);
+    }
+
+    .proscenium-valance::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(207, 163, 73, 0.45);
+      pointer-events: none;
+    }
+
+    .era-badge {
+      display: inline-block;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--proscenium-gold);
+      margin-bottom: 10px;
+    }
+
+    .main-play-title {
+      font-family: 'Yeseva One', 'Cormorant Garamond', serif;
+      font-size: clamp(1.75rem, 3.6vw, 2.85rem);
+      line-height: 1.2;
+      color: #fbf2e1;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.65);
+      max-width: 920px;
+      margin: 0 auto 12px;
+    }
+
+    .main-play-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: #e4d4b7;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* Программа действий (навигация по двум отделениям) */
+    .program-bill {
+      background: #1d1210;
+      border-bottom: 2px solid var(--proscenium-gold);
+      padding: 16px 20px;
+    }
+
+    .two-acts-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      max-width: 920px;
+      margin: 0 auto 14px;
+    }
+
+    .act-banner-btn {
+      padding: 10px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      transition: all 0.25s ease;
+    }
+
+    .act-banner-btn.nutcracker-banner {
+      background: linear-gradient(135deg, #4a1216 0%, #243b2c 100%);
+      color: #f9ebd2;
+      border-color: #cfa349;
+    }
+
+    .act-banner-btn.swan-banner {
+      background: linear-gradient(135deg, #132842 0%, #253f5c 100%);
+      color: #e8f1fa;
+      border-color: #9ab8d4;
+    }
+
+    .act-banner-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.12);
+    }
+
+    .act-banner-btn strong {
+      display: block;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .act-banner-btn span {
+      font-size: 0.88rem;
+      font-style: italic;
+      opacity: 0.9;
+    }
+
+    .scenes-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .scene-tab {
+      background: rgba(255, 248, 235, 0.08);
+      color: #eadbc2;
+      border: 1px solid rgba(207, 163, 73, 0.35);
+      padding: 5px 10px;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .scene-tab:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+
+    .scene-tab.nutcracker-tab.active {
+      background: #8a1c22;
+      border-color: #f2c86b;
+      color: #fff8ea;
+    }
+
+    .scene-tab.swan-tab.active {
+      background: #1f4770;
+      border-color: #b8d6f2;
+      color: #ffffff;
+    }
+
+    /* ============================================================
+       ДЕКОРАЦИИ ЧАСТИ I: БАЛЕТ «ЩЕЛКУНЧИК» (1892)
+       Рождественский зал, золотые свечи, еловый изумруд и снег
+       ============================================================ */
+    .stage-part {
+      position: relative;
+      padding: 36px 40px 44px;
+      transition: all 0.45s ease;
+    }
+
+    .stage-part--nutcracker {
+      background-color: #f7eedb;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(212, 168, 79, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 88% 15%, rgba(30, 70, 51, 0.12) 0%, transparent 45%),
+        radial-gradient(ellipse at 50% 100%, rgba(255, 200, 95, 0.28) 0%, transparent 55%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(138, 28, 34, 0.025) 0px,
+          rgba(138, 28, 34, 0.025) 1px,
+          transparent 1px,
+          transparent 26px
+        );
+      color: #211510;
+      border-left: 14px solid #4a1116;
+      border-right: 14px solid #4a1116;
+      box-shadow:
+        inset 0 0 0 2px #cfa349,
+        inset 0 -18px 36px rgba(255, 198, 92, 0.25);
+    }
+
+    /* ============================================================
+       ДЕКОРАЦИИ ЧАСТИ II: БАЛЕТ «ЛЕБЕДИНОЕ ОЗЕРО» (1895)
+       Лунный свет, серебряная дымка, гладь таинственного озера
+       ============================================================ */
+    .stage-part--swan {
+      background-color: #eef4fa;
+      background-image:
+        radial-gradient(circle at 84% 12%, rgba(255, 255, 255, 0.9) 0%, rgba(184, 214, 242, 0.35) 18%, transparent 48%),
+        radial-gradient(ellipse at 50% 100%, rgba(31, 71, 112, 0.18) 0%, transparent 58%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(31, 71, 112, 0.03) 0px,
+          rgba(31, 71, 112, 0.03) 1px,
+          transparent 1px,
+          transparent 22px
+        );
+      color: #121c29;
+      border-left: 14px solid #132842;
+      border-right: 14px solid #132842;
+      box-shadow:
+        inset 0 0 0 2px #9ab8d4,
+        inset 0 -18px 36px rgba(130, 178, 224, 0.26);
+    }
+
+    /* Заголовок декорации (Отделения) */
+    .set-design-header {
+      text-align: center;
+      padding: 18px 20px 22px;
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .stage-part--nutcracker .set-design-header {
+      background: linear-gradient(180deg, rgba(138, 28, 34, 0.08) 0%, rgba(207, 163, 73, 0.12) 100%);
+      border: 2px double #8a1c22;
+    }
+
+    .stage-part--swan .set-design-header {
+      background: linear-gradient(180deg, rgba(31, 71, 112, 0.08) 0%, rgba(154, 184, 212, 0.16) 100%);
+      border: 2px double #1f4770;
+    }
+
+    .set-scenery-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .stage-part--nutcracker .set-scenery-tag {
+      color: #8a1c22;
+    }
+
+    .stage-part--swan .set-scenery-tag {
+      color: #1f4770;
+    }
+
+    .set-design-title {
+      font-family: 'Yeseva One', 'Cormorant Garamond', serif;
+      font-size: clamp(1.45rem, 2.7vw, 2.05rem);
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }
+
+    .set-design-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      opacity: 0.88;
+    }
+
+    .scenery-svg-motif {
+      width: 100%;
+      max-width: 340px;
+      height: 34px;
+      margin: 8px auto 0;
+      display: block;
+    }
+
+    /* Театральный антракт между двумя отделениями (в режиме свитка) */
+    .intermission-curtain {
+      background: linear-gradient(90deg, #1b0b0d 0%, #381319 30%, #15263b 70%, #0b1421 100%);
+      border-top: 3px double #cfa349;
+      border-bottom: 3px double #9ab8d4;
+      color: #f6ebd6;
+      text-align: center;
+      padding: 20px 24px;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .intermission-curtain strong {
+      display: block;
+      font-size: 1.15rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #f3d58d;
+      margin-bottom: 4px;
+    }
+
+    .intermission-curtain span {
+      font-style: italic;
+      font-size: 1.05rem;
+      color: #d6e4f2;
+    }
+
+    body.presentation-mode .intermission-curtain,
+    body.presentation-mode .set-design-header {
+      display: none;
+    }
+
+    /* Картины (секции доклада) */
+    .scene-block {
+      margin-bottom: 40px;
+      padding-bottom: 34px;
+      position: relative;
+      animation: curtainReveal 0.45s ease;
+    }
+
+    .stage-part--nutcracker .scene-block {
+      border-bottom: 1px dashed rgba(138, 28, 34, 0.35);
+    }
+
+    .stage-part--swan .scene-block {
+      border-bottom: 1px dashed rgba(31, 71, 112, 0.35);
+    }
+
+    .scene-block:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 6px;
+    }
+
+    body.presentation-mode .stage-part {
+      display: none;
+    }
+
+    body.presentation-mode .stage-part.has-active-scene {
+      display: block;
+    }
+
+    body.presentation-mode .scene-block {
+      display: none;
+      border-bottom: none;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+    }
+
+    body.presentation-mode .scene-block.active-scene {
+      display: block;
+    }
+
+    @keyframes curtainReveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .scene-heading-wrap {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .scene-kicker {
+      display: inline-block;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      padding: 2px 14px;
+      margin-bottom: 8px;
+    }
+
+    .stage-part--nutcracker .scene-kicker {
+      color: #8a1c22;
+      border-top: 1px solid #cfa349;
+      border-bottom: 1px solid #cfa349;
+    }
+
+    .stage-part--swan .scene-kicker {
+      color: #1f4770;
+      border-top: 1px solid #9ab8d4;
+      border-bottom: 1px solid #9ab8d4;
+    }
+
+    .scene-title {
+      font-family: 'Yeseva One', 'Cormorant Garamond', serif;
+      font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+      line-height: 1.22;
+    }
+
+    /* Двухколоночная композиция: текст + эскиз декорации */
+    .scene-layout {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .scene-layout.layout-reverse {
+      grid-template-columns: 330px 1fr;
+    }
+
+    .scene-layout.layout-reverse .scenery-frame {
+      order: -1;
+    }
+
+    .scene-prose p {
+      font-size: 1.06rem;
+      margin-bottom: 15px;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .scene-prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .scene-prose p:first-of-type::first-letter {
+      font-family: 'Yeseva One', serif;
+      font-size: 2.7rem;
+      float: left;
+      line-height: 0.86;
+      padding: 4px 10px 0 0;
+    }
+
+    .stage-part--nutcracker .scene-prose p:first-of-type::first-letter {
+      color: #8a1c22;
+    }
+
+    .stage-part--swan .scene-prose p:first-of-type::first-letter {
+      color: #1f4770;
+    }
+
+    /* Нумерованный список различий редакций 1877 и 1895 годов */
+    .editions-list {
+      list-style: none;
+      counter-reset: edition-counter;
+      margin: 16px 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .editions-list li {
+      counter-increment: edition-counter;
+      position: relative;
+      padding: 12px 16px 12px 48px;
+      background: rgba(255, 255, 255, 0.58);
+      border: 1px solid rgba(31, 71, 112, 0.35);
+      border-left: 4px solid #1f4770;
+      font-size: 1.02rem;
+    }
+
+    .editions-list li::before {
+      content: counter(edition-counter);
+      position: absolute;
+      left: 14px;
+      top: 12px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #1f4770;
+      color: #fff;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Рамки под изображения / эскизы декораций (ПОЛНЫЙ ФОРМАТ БЕЗ ОБРЕЗКИ) */
+    .scenery-frame {
+      padding: 9px;
+      position: relative;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+    }
+
+    .stage-part--nutcracker .scenery-frame {
+      background: linear-gradient(145deg, #efe0c1, #dfcaa0);
+      border: 2px solid #8a1c22;
+      outline: 1px solid #cfa349;
+      outline-offset: -5px;
+    }
+
+    .stage-part--swan .scenery-frame {
+      background: linear-gradient(145deg, #e3edf7, #cddceb);
+      border: 2px solid #1f4770;
+      outline: 1px solid #9ab8d4;
+      outline-offset: -5px;
+    }
+
+    .scenery-canvas {
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      background: rgba(255, 255, 255, 0.45);
+      overflow: hidden;
+    }
+
+    /* Полное отображение картинок без обрезки по высоте */
+    .scenery-canvas img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.35s ease;
+    }
+
+    .scenery-canvas img:hover {
+      transform: scale(1.02);
+    }
+
+    /* Заглушка-эскиз декорации, если файл ещё не добавлен в папку images/ */
+    .scenery-placeholder {
+      min-height: 230px;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin: 6px;
+    }
+
+    .stage-part--nutcracker .scenery-placeholder {
+      border: 1px dashed #8a1c22;
+      background: radial-gradient(circle, rgba(255, 249, 235, 0.8), rgba(226, 202, 158, 0.55));
+    }
+
+    .stage-part--swan .scenery-placeholder {
+      border: 1px dashed #1f4770;
+      background: radial-gradient(circle, rgba(248, 252, 255, 0.85), rgba(196, 216, 236, 0.55));
+    }
+
+    .scenery-placeholder svg {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 10px;
+      opacity: 0.85;
+    }
+
+    .stage-part--nutcracker .scenery-placeholder svg {
+      color: #8a1c22;
+    }
+
+    .stage-part--swan .scenery-placeholder svg {
+      color: #1f4770;
+    }
+
+    .placeholder-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+
+    .placeholder-file {
+      font-family: monospace;
+      font-size: 0.78rem;
+      background: rgba(0, 0, 0, 0.07);
+      border: 1px solid rgba(0, 0, 0, 0.2);
+      padding: 3px 7px;
+      border-radius: 2px;
+      margin-bottom: 10px;
+      word-break: break-all;
+    }
+
+    .placeholder-btn {
+      display: inline-block;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 0.84rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff;
+      padding: 5px 11px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .stage-part--nutcracker .placeholder-btn {
+      background: #8a1c22;
+    }
+
+    .stage-part--swan .placeholder-btn {
+      background: #1f4770;
+    }
+
+    .placeholder-btn:hover {
+      opacity: 0.88;
+    }
+
+    .placeholder-btn input[type="file"] {
+      display: none;
+    }
+
+    .scenery-caption {
+      padding: 9px 6px 3px;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 0.96rem;
+      line-height: 1.35;
+      color: var(--ink-soft);
+    }
+
+    /* Финальная мизансцена */
+    .finale-stage-box {
+      border: 3px double #1f4770;
+      background: rgba(255, 255, 255, 0.55);
+      padding: 26px 30px;
+    }
+
+    .finale-stage-box p {
+      font-size: 1.08rem;
+      margin-bottom: 14px;
+      text-align: justify;
+    }
+
+    .finale-stage-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Театральная рампа (нижняя панель переключения картин) */
+    .footlights-bar {
+      background: linear-gradient(180deg, #1b1110 0%, #110a0a 100%);
+      border-top: 2px solid var(--proscenium-gold);
+      box-shadow: 0 -10px 26px var(--footlight-color);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #f5ead6;
+    }
+
+    body:not(.presentation-mode) .footlights-nav-group {
+      display: none;
+    }
+
+    .footlights-nav-group {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .curtain-nav-btn {
+      background: var(--accent-primary);
+      color: #fff;
+      border: 1px solid var(--proscenium-gold);
+      padding: 9px 18px;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: filter 0.2s, background 0.4s;
+    }
+
+    .curtain-nav-btn:hover:not(:disabled) {
+      filter: brightness(1.15);
+    }
+
+    .curtain-nav-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .scene-status-readout {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .scene-status-readout small {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--proscenium-gold);
+      letter-spacing: 0.16em;
+    }
+
+    .theatre-colophon {
+      width: 100%;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(245, 234, 214, 0.65);
+      padding-top: 6px;
+    }
+
+    /* Лайтбокс для просмотра эскизов и фото в полном размере */
+    .lightbox-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 10, 16, 0.93);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox-overlay.open {
+      display: flex;
+    }
+
+    .lightbox-frame {
+      max-width: 92vw;
+      max-height: 92vh;
+      background: #f7eedb;
+      border: 3px double #cfa349;
+      padding: 12px;
+      text-align: center;
+      position: relative;
+    }
+
+    .lightbox-frame img {
+      max-width: 100%;
+      max-height: 78vh;
+      width: auto;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .lightbox-text {
+      margin-top: 10px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: #1f1510;
+    }
+
+    .lightbox-close-btn {
+      position: absolute;
+      top: -16px;
+      right: -16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #8a1c22;
+      color: #fff;
+      border: 1px solid #cfa349;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 880px) {
+      .stage-part {
+        padding: 24px 18px 30px;
+        border-left-width: 6px;
+        border-right-width: 6px;
+      }
+      .two-acts-switch,
+      .scene-layout,
+      .scene-layout.layout-reverse {
+        grid-template-columns: 1fr;
+      }
+      .scene-layout.layout-reverse .scenery-frame {
+        order: 0;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff !important;
+        padding: 0;
+      }
+      .theatre-toolbar,
+      .program-bill,
+      .footlights-nav-group,
+      .placeholder-btn {
+        display: none !important;
+      }
+      .stage-part,
+      .scene-block {
+        display: block !important;
+        page-break-inside: avoid;
+      }
+      .theatre-proscenium {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body class="presentation-mode theme-nutcracker">
+
+  <!-- Верхняя панель управления спектаклем -->
+  <header class="theatre-toolbar">
+    <div class="toolbar-title">
+      <span class="curtain-icon">❖</span>
+      <span>Императорская сцена 1850–1900 гг. • Декорационная презентация</span>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="stage-control-btn active" id="btnSlides" onclick="switchMode('presentation')">
+        По картинам (Слайды)
+      </button>
+      <button type="button" class="stage-control-btn" id="btnScroll" onclick="switchMode('scroll')">
+        Полная постановка (Свиток)
+      </button>
+      <button type="button" class="stage-control-btn" onclick="window.print()">
+        Печать / PDF
+      </button>
+    </div>
+  </header>
+
+  <!-- Театральный портал -->
+  <main class="theatre-proscenium">
+
+    <!-- Заголовок афиши -->
+    <div class="proscenium-valance">
+      <div class="era-badge">Театральные декорации и хореография второй половины XIX века</div>
+      <h1 class="main-play-title">Лев Иванов и его работа над балетами «Щелкунчик» и «Лебединое озеро»</h1>
+      <p class="main-play-subtitle">Два шедевра П. И. Чайковского в сценографии и пластическом воплощении русского балетмейстера</p>
+    </div>
+
+    <!-- Программа двух отделений -->
+    <nav class="program-bill" aria-label="Навигация по картинам спектакля">
+      <div class="two-acts-switch">
+        <button type="button" class="act-banner-btn nutcracker-banner" onclick="selectScene(0)">
+          <strong>I Отделение • Декорации «Щелкунчика»</strong>
+          <span>Рождественский зал, золотые свечи и волшебный сон (1892)</span>
+        </button>
+        <button type="button" class="act-banner-btn swan-banner" onclick="selectScene(5)">
+          <strong>II Отделение • Декорации «Лебединого озера»</strong>
+          <span>Лунная ночь, серебряная дымка и таинственное озеро (1895)</span>
+        </button>
+      </div>
+
+      <div class="scenes-nav" id="scenesNav">
+        <button type="button" class="scene-tab nutcracker-tab active" data-scene="0">1. Введение</button>
+        <button type="button" class="scene-tab nutcracker-tab" data-scene="1">2. Биография Иванова</button>
+        <button type="button" class="scene-tab nutcracker-tab" data-scene="2">3. «Щелкунчик»: создание</button>
+        <button type="button" class="scene-tab nutcracker-tab" data-scene="3">4. Сюжет «Щелкунчика»</button>
+        <button type="button" class="scene-tab nutcracker-tab" data-scene="4">5. Задачи в «Щелкунчике»</button>
+        <button type="button" class="scene-tab swan-tab" data-scene="5">6. «Лебединое озеро» 1895</button>
+        <button type="button" class="scene-tab swan-tab" data-scene="6">7. Петипа и Иванов</button>
+        <button type="button" class="scene-tab swan-tab" data-scene="7">8. Хореография у озера</button>
+        <button type="button" class="scene-tab swan-tab" data-scene="8">9. Редакции 1877 и 1895</button>
+        <button type="button" class="scene-tab swan-tab" data-scene="9">10. Значение Иванова</button>
+        <button type="button" class="scene-tab swan-tab" data-scene="10">11. Заключение</button>
+      </div>
+    </nav>
+
+    <!-- =====================================================================
+         ЧАСТЬ I: ОФОРМЛЕНИЕ В СТИЛЕ ДЕКОРАЦИЙ БАЛЕТА «ЩЕЛКУНЧИК» (1892)
+         ===================================================================== -->
+    <div class="stage-part stage-part--nutcracker has-active-scene" id="part-nutcracker">
+      <div class="set-design-header">
+        <div class="set-scenery-tag">Отделение I • Сценография в стиле балета «Щелкунчик» (1892)</div>
+        <h2 class="set-design-title">Рождественский зал, ожившие игрушки и царство сладостей</h2>
+        <p class="set-design-desc">Тёплый свет рампы, золочёные кулисы, еловый изумруд и сказочная феерия Мариинского театра</p>
+        <svg class="scenery-svg-motif" viewBox="0 0 340 34" fill="none" stroke="#8a1c22" stroke-width="1.3">
+          <line x1="10" y1="17" x2="135" y2="17" stroke="#cfa349" />
+          <polygon points="170,4 174,13 184,13 176,19 179,29 170,23 161,29 164,19 156,13 166,13" fill="#cfa349" stroke="#8a1c22" />
+          <line x1="205" y1="17" x2="330" y2="17" stroke="#cfa349" />
+        </svg>
+      </div>
+
+      <!-- Картина 1: Введение -->
+      <section class="scene-block active-scene" id="scene-0" data-scene-idx="0" data-theme="nutcracker">
+        <div class="scene-heading-wrap">
+          <span class="scene-kicker">Картина I • Отделение «Щелкунчик»</span>
+          <h2 class="scene-title">Введение</h2>
+        </div>
+        <div class="scene-layout">
+          <div class="scene-prose">
+            <p>Лев Иванович Иванов — русский артист балета, балетмейстер и педагог второй половины XIX века. В истории балета его имя особенно тесно связано с двумя произведениями Петра Чайковского: «Щелкунчиком» и редакцией «Лебединого озера» 1895 года. В первом Иванов создал хореографию премьеры, опираясь на сценарный план Мариуса Петипа; во втором работал вместе с Петипа, поставив ряд важнейших сцен.</p>
+            <p>Сотрудничество Иванова и Петипа стало примером того, как в театре XIX века спектакль мог создаваться несколькими балетмейстерами с распределением задач. Один мог разработать общий план, другой — поставить отдельные акты или сцены. В создании балета также участвовали композитор, либреттист, дирижёр, художники и исполнители.</p>
+          </div>
+          <figure class="scenery-frame">
+            <div class="scenery-canvas">
+              <img src="images/ivanov-portrait.jpg" alt="Портрет Льва Ивановича Иванова" data-sketch-title="Портрет Л. И. Иванова" />
+            </div>
+            <figcaption class="scenery-caption">Лев Иванович Иванов (1834–1901) — второй балетмейстер Императорских театров</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Картина 2: Лев Иванов: краткая биография -->
+      <section class="scene-block" id="scene-1" data-scene-idx="1" data-theme="nutcracker">
+        <div class="scene-heading-wrap">
+          <span class="scene-kicker">Картина II • Отделение «Щелкунчик»</span>
+          <h2 class="scene-title">Лев Иванов: краткая биография</h2>
+        </div>
+        <div class="scene-layout layout-reverse">
+          <div class="scene-prose">
+            <p>Лев Иванов родился в 1834 году и получил профессиональное балетное образование в Петербургском театральном училище. Он выступал на сцене как танцовщик, а затем стал работать балетмейстером. Иванов был связан с Императорскими театрами, где занимался постановками и участвовал в подготовке спектаклей.</p>
+            <p>В отличие от Петипа, который долгое время занимал положение главного балетмейстера и руководил крупным репертуаром, Иванов чаще работал как постановщик отдельных балетов, актов и сцен. Его талант особенно проявлялся в лирических, поэтических эпизодах и в постановке ансамблевых сцен.</p>
+            <p>Иванов умер в 1901 году. Хотя при жизни его имя не всегда ставили в один ряд с Петипа, позднее его вклад в развитие русского балета стали оценивать значительно выше. Особенно важной оказалась его работа над сценами у озера в «Лебедином озере».</p>
+          </div>
+          <figure class="scenery-frame">
+            <div class="scenery-canvas">
+              <img src="images/ivanov-theatre-school.jpg" alt="Петербургское театральное училище и сцена XIX века" data-sketch-title="Императорский театр XIX века" />
+            </div>
+            <figcaption class="scenery-caption">Петербургское театральное училище и сцена Императорских театров второй половины XIX века</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Картина 3: «Щелкунчик»: история создания -->
+      <section class="scene-block" id="scene-2" data-scene-idx="2" data-theme="nutcracker">
+        <div class="scene-heading-wrap">
+          <span class="scene-kicker">Картина III • Отделение «Щелкунчик»</span>
+          <h2 class="scene-title">«Щелкунчик»: история создания</h2>
+        </div>
+        <div class="scene-layout">
+          <div class="scene-prose">
+            <p>Балет «Щелкунчик» на музыку Петра Ильича Чайковского впервые был представлен в Мариинском театре в 1892 году. В основу спектакля легла сказка Эрнста Теодора Амадея Гофмана «Щелкунчик и Мышиный король», адаптированная для балетной сцены.</p>
+            <p>Мариус Петипа подготовил сценарный план и либретто, то есть определил последовательность эпизодов и общее развитие действия. Он подробно обозначил, какие события должны происходить в балете и какой характер должна иметь музыка. Однако из-за болезни Петипа не смог сам довести постановку до конца. Практическую хореографическую работу выполнил Лев Иванов.</p>
+            <p>Премьера состоялась 6 декабря 1892 года по старому стилю, или 18 декабря по новому стилю. Важно различать вклад двух балетмейстеров: Петипа связан прежде всего с замыслом, сценарием и планом спектакля, Иванов — с хореографией постановки.</p>
+          </div>
+          <figure class="scenery-frame">
+            <div class="scenery-canvas">
+              <img src="images/nutcracker-1892-premiere.png" alt="Премьера балета Щелкунчик в Мариинском театре 1892 года" data-sketch-title="Премьера «Щелкунчика» (1892)" />
+            </div>
+            <figcaption class="scenery-caption">Премьера «Щелкунчика» в Мариинском театре 6 (18) декабря 1892 года</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Картина 4: Сюжет «Щелкунчика» -->
+      <section class="scene-block" id="scene-3" data-scene-idx="3" data-theme="nutcracker">
+        <div class="scene-heading-wrap">
+          <span class="scene-kicker">Картина IV • Отделение «Щелкунчик»</span>
+          <h2 class="scene-title">Сюжет «Щелкунчика»</h2>
+        </div>
+        <div class="scene-layout layout-reverse">
+          <div class="scene-prose">
+            <p>В центре балета — девочка Маша, которая получает на Рождество игрушку-щелкунчика. После праздничного вечера ей снится фантастическое приключение. Игрушки оживают, Щелкунчик сражается с Мышиным королём, а затем превращается в прекрасного принца. Маша и принц отправляются в волшебное путешествие, где встречают танцующих персонажей и оказываются в сказочном мире.</p>
+            <p>В разных версиях балета имена героев, детали сюжета и финал могут различаться. В некоторых постановках главную героиню называют Машей, в других — Кларой. Современные театральные версии также могут менять сценографию, последовательность эпизодов и трактовку сна.</p>
+          </div>
+          <figure class="scenery-frame">
+            <div class="scenery-canvas">
+              <img src="images/nutcracker-christmas-tree.jpg" alt="Эскиз декорации рождественской ёлки к балету Щелкунчик" data-sketch-title="Декорация рождественской ёлки" />
+            </div>
+            <figcaption class="scenery-caption">Эскиз декорации рождественского праздника и превращения ёлки (1892)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Картина 5: Хореографические задачи Иванова в «Щелкунчике» -->
+      <section class="scene-block" id="scene-4" data-scene-idx="4" data-theme="nutcracker">
+        <div class="scene-heading-wrap">
+          <span class="scene-kicker">Картина V • Отделение «Щелкунчик»</span>
+          <h2 class="scene-title">Хореографические задачи Иванова в «Щелкунчике»</h2>
+        </div>
+        <div class="scene-layout">
+          <div class="scene-prose">
+            <p>«Щелкунчик» требовал от постановщика создать контраст между бытовым миром рождественского праздника и фантастическим миром сна. В первой части важны сцены семейного торжества, детские игры, появление Дроссельмейера и оживление игрушек. В сказочных эпизодах танец становится более виртуозным и зрелищным.</p>
+            <p>В спектакле сочетаются классические партии, характерные танцы и массовые сцены. Танцы дивертисмента показывают разные национальные и сценические характеры, а вальсы и ансамбли создают атмосферу сказочного праздника. Иванову требовалось согласовать большое число участников и эпизодов, сохранив ясность повествования.</p>
+            <p>Музыка Чайковского не только сопровождает танец, но и помогает передавать смену настроений: от домашнего уюта к тревоге, от битвы к волшебному путешествию и праздничному финалу. Сценарный план Петипа давал композитору основу для последовательности картин, а Иванов воплотил музыкальную структуру в движении.</p>
+            <p>Позднее «Щелкунчик» многократно перерабатывался. Поэтому современную постановку нельзя автоматически считать точной копией хореографии Иванова 1892 года. Но исторически именно постановка Иванова стала первой сценической хореографической версией балета.</p>
+          </div>
+          <figure class="scenery-frame">
+            <div class="scenery-canvas">
+              <img src="images/nutcracker-snowflakes-waltz.jpg" alt="Вальс снежных хлопьев и декорации царства сладостей" data-sketch-title="Вальс снежных хлопьев и Конфитюренбург" />
+            </div>
+            <figcaption class="scenery-caption">Вальс снежных хлопьев и сказочные декорации дивертисмента в постановке Л. Иванова</figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+
+    <!-- Антракт / Смена декораций (виден в режиме полного свитка) -->
+    <div class="intermission-curtain">
+      <strong>❧ Антрактъ • Смена театральных декорацій ❧</strong>
+      <span>Занавес закрывается: праздничный рождественский зал сменяется лунным берегом таинственного озера</span>
+    </div>
+
+    <!-- =====================================================================
+         ЧАСТЬ II: ОФОРМЛЕНИЕ В СТИЛЕ ДЕКОРАЦИЙ БАЛЕТА «ЛЕБЕДИНОЕ ОЗЕРО» (1895)
+         Лунная ночь, туманный берег озера, серебряные кулисы и лебединая стая
+         ===================================================================== -->
+    <div class="stage-part stage-part--swan" id="part-swan">
+      <div class="set-design-header">
+        <div class="set-scenery-tag">Отделение II • Сценография в стиле балета «Лебединое озеро» (1895)</div>
+        <h2 class="set-design-title">Лунная гладь озера, туманные берега и поэзия лебединой стаи</h2>
+        <p class="set-design-desc">Серебристый свет луны, глубокая синева ночного неба, живописные задники и лиризм ансамбля</p>
+        <svg class="scenery-svg-motif" viewBox="0 0 340 34" fill="none" stroke="#1f4770" stroke-width="1.4">
+          <path d="M12 22 Q 45 16, 78 22 T 144 22" stroke="#6f96bd" />
+          <path d="M170 6 A 10 10 0 1 0 181 21 A 8 8 0 1 1 170 6 Z" fill="#9ab8d4" stroke="#1f4770" />
+          <path d="M196 22 Q 229 16, 262 22 T 328 22" stroke="#6f96bd" />
+        </svg>
+      </div>
+
+      <!-- Картина 6: «Лебединое озеро»: от премьеры к редакции 1895 года -->
+      <section class="scene-block" id="scene-5" data-scene-idx="5" data-theme="swan">
+        <div class="scene-heading-wrap">
+          <span class="scene-kicker">Картина VI • Отделение «Лебединое озеро»</span>
+          <h2 class="scene-title">«Лебединое озеро»: от премьеры к редакции 1895 года</h2>
+        </div>
+        <div class="scene-layout layout-reverse">
+          <div class="scene-prose">
+            <p>Балет Чайковского «Лебединое озеро» впервые был поставлен в Большом театре в Москве в 1877 году. Первоначальную постановку осуществил балетмейстер Юлиус Рейзингер. Она не стала той устойчивой и широко известной сценической версией, которая сформировалась позднее.</p>
+            <p>После смерти Чайковского в 1893 году возникла идея вновь обратиться к балету. В 1894 году Лев Иванов поставил сцену у озера для мемориального вечера, посвящённого композитору. Этот эпизод произвёл сильное впечатление и стал одним из важных шагов к созданию новой полной редакции.</p>
+            <p>В 1895 году в Мариинском театре была представлена новая постановка «Лебединого озера». Над ней работали Петипа и Иванов. Модест Чайковский переработал либретто, а Риккардо Дриго подготовил сценическую музыкальную редакцию. Таким образом, спектакль был коллективной работой, а не только результатом труда двух хореографов.</p>
+          </div>
+          <figure class="scenery-frame">
+            <div class="scenery-canvas">
+              <img src="images/swan-lake-1895-set.jpg" alt="Эскиз декорации берега озера для Лебединого озера 1895 года" data-sketch-title="Декорация берега озера (1895)" />
+            </div>
+            <figcaption class="scenery-caption">Эскиз декорации таинственного озера для постановки Мариинского театра 1895 года</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Картина 7: Распределение работы между Петипа и Ивановым -->
+      <section class="scene-block" id="scene-6" data-scene-idx="6" data-theme="swan">
+        <div class="scene-heading-wrap">
+          <span class="scene-kicker">Картина VII • Отделение «Лебединое озеро»</span>
+          <h2 class="scene-title">Распределение работы между Петипа и Ивановым</h2>
+        </div>
+        <div class="scene-layout">
+          <div class="scene-prose">
+            <p>В редакции 1895 года хореографические задачи распределили между балетмейстерами. Петипа отвечал за первый и третий акты, а также апофеоз. Эти части включали придворные сцены, праздник, бал и ряд танцевальных номеров.</p>
+            <p>Иванов поставил второй и четвёртый акты — основные сцены у озера, — а также некоторые танцы третьего акта. В этих эпизодах особенно важны лирическая линия балета и образ лебединой стаи.</p>
+            <p>Такое распределение не означает, что спектакль распадается на две несвязанные части. Контраст между придворным миром и таинственным озером становится одним из принципов драматургии балета. Петипа создаёт торжественные и многолюдные сцены, Иванов — поэтические картины, где настроение раскрывается через движение ансамбля и музыку.</p>
+          </div>
+          <figure class="scenery-frame">
+            <div class="scenery-canvas">
+              <img src="images/swan-lake-court-and-lake.jpg" alt="Контраст дворцовых актов и сцен у озера в Лебедином озере" data-sketch-title="Замок и озеро: два мира спектакля" />
+            </div>
+            <figcaption class="scenery-caption">Дворцовый мир (М. Петипа) и поэтический мир озера (Л. Иванов) в редакции 1895 года</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Картина 8: Особенности хореографии Иванова в «Лебедином озере» -->
+      <section class="scene-block" id="scene-7" data-scene-idx="7" data-theme="swan">
+        <div class="scene-heading-wrap">
+          <span class="scene-kicker">Картина VIII • Отделение «Лебединое озеро»</span>
+          <h2 class="scene-title">Особенности хореографии Иванова в «Лебедином озере»</h2>
+        </div>
+        <div class="scene-layout layout-reverse">
+          <div class="scene-prose">
+            <p>Главный вклад Иванова в «Лебединое озеро» связан с ансамблевыми сценами у озера. Лебеди изображаются не просто группой танцовщиц, а единым сценическим существом. Их движения согласованы, линии и перестроения создают ощущение плавного движения воды и полёта.</p>
+            <p>Хореография тесно следует музыке Чайковского. Повторяющиеся жесты и рисунки помогают передать тревогу, нежность и печаль. Образ белого лебедя становится одновременно конкретным образом персонажа и символом хрупкости, верности и недостижимой свободы.</p>
+            <p>Важна и работа с кордебалетом. Синхронность движений делает ансамбль выразительным, а геометрические построения создают ощущение гармонии и порядка. При этом лирическая сцена не становится холодной или формальной: её эмоциональность рождается из соединения музыки, линий и общего движения.</p>
+            <p>Именно эти сцены стали одной из причин, по которым редакция 1895 года получила большое значение. Их хореографический язык оказал влияние на многие последующие постановки. Однако современное «Лебединое озеро» обычно включает позднейшие изменения и не является точной копией спектакля Иванова.</p>
+          </div>
+          <figure class="scenery-frame">
+            <div class="scenery-canvas">
+              <img src="images/swan-lake-corps-de-ballet.jpg" alt="Построения лебединого кордебалета в постановке Льва Иванова" data-sketch-title="Лебединая стая у лунного озера" />
+            </div>
+            <figcaption class="scenery-caption">Построения лебединого кордебалета Льва Иванова — пластический образ воды и полёта</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Картина 9: Различия редакций 1877 и 1895 годов -->
+      <section class="scene-block" id="scene-8" data-scene-idx="8" data-theme="swan">
+        <div class="scene-heading-wrap">
+          <span class="scene-kicker">Картина IX • Отделение «Лебединое озеро»</span>
+          <h2 class="scene-title">Различия редакций 1877 и 1895 годов</h2>
+        </div>
+        <div class="scene-layout">
+          <div class="scene-prose">
+            <p>Постановка 1895 года отличалась от первой премьеры 1877 года по нескольким направлениям:</p>
+            <ol class="editions-list">
+              <li><strong>Новая хореография.</strong> В 1877 году балет поставил Юлиус Рейзингер. В 1895 году хореографию создали Петипа и Иванов.</li>
+              <li><strong>Переработанное либретто.</strong> Модест Чайковский изменил драматургическую основу спектакля и уточнил развитие сюжета.</li>
+              <li><strong>Новая музыкальная редакция.</strong> Риккардо Дриго адаптировал партитуру для сценического исполнения, изменив расположение и состав некоторых музыкальных номеров.</li>
+              <li><strong>Распределение сцен.</strong> В постановке 1895 года разные акты и сцены поставили разные балетмейстеры.</li>
+              <li><strong>Новое сценическое прочтение.</strong> Балет получил более цельную композицию, а сцены у озера стали центральной лирической линией спектакля.</li>
+            </ol>
+            <p>Детали позднейших версий «Лебединого озера» различаются: менялись финалы, музыка, хореография и трактовка персонажей. Поэтому при сравнении важно уточнять, о какой редакции идёт речь.</p>
+          </div>
+          <figure class="scenery-frame">
+            <div class="scenery-canvas">
+              <img src="images/swan-lake-legnani-1895.jpg" alt="Пьерина Леньяни в роли Одетты-Одиллии 1895 год" data-sketch-title="Премьера редакции 1895 года" />
+            </div>
+            <figcaption class="scenery-caption">Пьерина Леньяни — первая исполнительница Одетты-Одиллии в редакции 1895 года</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Картина 10: Значение Иванова для русского балета -->
+      <section class="scene-block" id="scene-9" data-scene-idx="9" data-theme="swan">
+        <div class="scene-heading-wrap">
+          <span class="scene-kicker">Картина X • Отделение «Лебединое озеро»</span>
+          <h2 class="scene-title">Значение Иванова для русского балета</h2>
+        </div>
+        <div class="scene-layout layout-reverse">
+          <div class="scene-prose">
+            <p>Иванов показал, насколько выразительным может быть ансамблевый танец, если он построен на музыкальном развитии и ясной пластической идее. Его сцены у озера доказали, что кордебалет способен не просто сопровождать главных героев, а самостоятельно создавать образ и настроение.</p>
+            <p>Его работа над «Щелкунчиком» также важна: она помогла впервые перенести на сцену музыкально сложный и фантастический замысел Чайковского. При этом необходимо помнить о разделении авторского вклада: сценарный план «Щелкунчика» подготовил Петипа, а хореографию премьеры поставил Иванов.</p>
+          </div>
+          <figure class="scenery-frame">
+            <div class="scenery-canvas">
+              <img src="images/ivanov-legacy-mariinsky.jpg" alt="Сцена Мариинского театра в Санкт-Петербурге" data-sketch-title="Мариинский театр • Наследие Л. Иванова" />
+            </div>
+            <figcaption class="scenery-caption">Мариинский театр, на сцене которого были воплощены «Щелкунчик» и «Лебединое озеро»</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Картина 11: Заключение -->
+      <section class="scene-block" id="scene-10" data-scene-idx="10" data-theme="swan">
+        <div class="scene-heading-wrap">
+          <span class="scene-kicker">Картина XI • Апофеозъ</span>
+          <h2 class="scene-title">Заключение</h2>
+        </div>
+        <div class="finale-stage-box">
+          <p>Лев Иванов вошёл в историю балета благодаря умению соединять движение с музыкой и создавать выразительные ансамблевые картины. В «Щелкунчике» он воплотил сценарный замысел Петипа в сценической хореографии. В «Лебедином озере» он вместе с Петипа участвовал в создании редакции 1895 года, поставив особенно важные сцены у озера и ряд танцев.</p>
+          <p>Их сотрудничество показывает, что великий балетный спектакль создаётся совместно. Петипа обеспечивал масштабную композицию и структуру ряда постановок, Иванов создавал хореографию, Чайковский — музыку, а другие участники помогали превращать замысел в театральное произведение. Именно поэтому «Щелкунчик» и «Лебединое озеро» продолжают жить в разных редакциях и остаются важнейшими балетами мирового репертуара.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Театральная рампа и навигация по слайдам -->
+    <footer class="footlights-bar">
+      <div class="footlights-nav-group">
+        <button type="button" class="curtain-nav-btn" id="prevSceneBtn" onclick="stepScene(-1)">← Предыдущая картина</button>
+        <div class="scene-status-readout" id="sceneReadout">
+          <small>I Отделение • Декорации «Щелкунчика»</small>
+          <span>Картина 1 из 11</span>
+        </div>
+        <button type="button" class="curtain-nav-btn" id="nextSceneBtn" onclick="stepScene(1)">Следующая картина →</button>
+      </div>
+      <div class="theatre-colophon">
+        Дирекція Императорскихъ Театровъ • Сценографія и хореографія 1850–1900 гг.
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Лайтбокс для просмотра эскизов и фото -->
+  <div class="lightbox-overlay" id="lightboxModal" onclick="closeLightbox(event)">
+    <div class="lightbox-frame">
+      <button type="button" class="lightbox-close-btn" onclick="closeLightbox(event)" aria-label="Закрыть">×</button>
+      <img id="lightboxImage" src="" alt="" />
+      <div class="lightbox-text" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    let activeSceneIndex = 0;
+    const totalScenes = 11;
+
+    function switchMode(mode) {
+      const btnSlides = document.getElementById('btnSlides');
+      const btnScroll = document.getElementById('btnScroll');
+
+      if (mode === 'presentation') {
+        document.body.classList.add('presentation-mode');
+        btnSlides.classList.add('active');
+        btnScroll.classList.remove('active');
+        selectScene(activeSceneIndex, false);
+      } else {
+        document.body.classList.remove('presentation-mode');
+        btnScroll.classList.add('active');
+        btnSlides.classList.remove('active');
+      }
+    }
+
+    function selectScene(index, shouldScroll = true) {
+      if (index < 0) index = 0;
+      if (index >= totalScenes) index = totalScenes - 1;
+      activeSceneIndex = index;
+
+      const allScenes = document.querySelectorAll('.scene-block');
+      const targetScene = allScenes[activeSceneIndex];
+      const theme = targetScene.getAttribute('data-theme');
+
+      // Переключение декораций всего театрального портала между «Щелкунчиком» и «Лебединым озером»
+      document.body.classList.toggle('theme-nutcracker', theme === 'nutcracker');
+      document.body.classList.toggle('theme-swan', theme === 'swan');
+
+      // Показываем нужную часть (Отделение I или Отделение II)
+      document.getElementById('part-nutcracker').classList.toggle('has-active-scene', theme === 'nutcracker');
+      document.getElementById('part-swan').classList.toggle('has-active-scene', theme === 'swan');
+
+      allScenes.forEach((sec, i) => {
+        sec.classList.toggle('active-scene', i === activeSceneIndex);
+      });
+
+      document.querySelectorAll('.scene-tab').forEach((tab, i) => {
+        tab.classList.toggle('active', i === activeSceneIndex);
+      });
+
+      const actLabel = theme === 'nutcracker'
+        ? 'I Отделение • Декорации «Щелкунчика»'
+        : 'II Отделение • Декорации «Лебединого озера»';
+
+      document.getElementById('sceneReadout').innerHTML =
+        `<small>${actLabel}</small><span>Картина ${activeSceneIndex + 1} из ${totalScenes}</span>`;
+
+      document.getElementById('prevSceneBtn').disabled = activeSceneIndex === 0;
+      document.getElementById('nextSceneBtn').disabled = activeSceneIndex === totalScenes - 1;
+
+      if (shouldScroll) {
+        if (document.body.classList.contains('presentation-mode')) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          targetScene.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+
+    function stepScene(delta) {
+      selectScene(activeSceneIndex + delta, true);
+    }
+
+    document.querySelectorAll('.scene-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const idx = parseInt(tab.getAttribute('data-scene'), 10);
+        selectScene(idx, true);
+      });
+    });
+
+    // Управление с клавиатуры стрелками влево/вправо
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('lightboxModal').classList.contains('open')) {
+        if (e.key === 'Escape') closeLightbox();
+        return;
+      }
+      if (!document.body.classList.contains('presentation-mode')) return;
+      if (e.key === 'ArrowRight') stepScene(1);
+      if (e.key === 'ArrowLeft') stepScene(-1);
+    });
+
+    // Подготовка мест под изображения и мгновенный локальный предпросмотр
+    function initSceneryPlaceholders() {
+      document.querySelectorAll('.scenery-canvas img').forEach((img) => {
+        const filePath = img.getAttribute('src');
+        const sketchTitle = img.getAttribute('data-sketch-title') || img.alt || 'Театральный эскиз';
+
+        img.addEventListener('click', () => {
+          const caption = img.closest('figure').querySelector('.scenery-caption')?.textContent || sketchTitle;
+          openLightbox(img.src, caption);
+        });
+
+        img.addEventListener('error', function onMissingImg() {
+          const wrapper = img.parentElement;
+          if (wrapper.querySelector('.scenery-placeholder')) return;
+
+          img.style.display = 'none';
+          const box = document.createElement('div');
+          box.className = 'scenery-placeholder';
+          box.innerHTML = `
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M6 12H58V52H6Z" />
+              <path d="M6 18C18 24 22 12 32 12C42 12 46 24 58 18" />
+              <circle cx="24" cy="29" r="4" />
+              <path d="M12 48L25 35L35 44L44 36L54 48" />
+            </svg>
+            <div class="placeholder-heading">Место для эскиза: «${sketchTitle}»</div>
+            <div class="placeholder-file">${filePath}</div>
+            <label class="placeholder-btn">
+              Предпросмотр фото
+              <input type="file" accept="image/*" />
+            </label>
+          `;
+
+          const input = box.querySelector('input[type="file"]');
+          input.addEventListener('change', (ev) => {
+            const file = ev.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+              img.src = e.target.result;
+              img.style.display = 'block';
+              box.remove();
+            };
+            reader.readAsDataURL(file);
+          });
+
+          wrapper.appendChild(box);
+        });
+      });
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById('lightboxImage').src = src;
+      document.getElementById('lightboxCaption').textContent = caption;
+      document.getElementById('lightboxModal').classList.add('open');
+    }
+
+    function closeLightbox(event) {
+      if (!event || event.target.id === 'lightboxModal' || event.target.classList.contains('lightbox-close-btn')) {
+        document.getElementById('lightboxModal').classList.remove('open');
+      }
+    }
+
+    initSceneryPlaceholders();
+  </script>
+</body>
+</html>
